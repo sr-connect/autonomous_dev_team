@@ -1,332 +1,326 @@
-# Autonomous Development Team
+# Autonomous Development Team - Google ADK Implementation
 
-A complete AI-driven autonomous software development system that transforms product requirements into fully deployed MVPs through specialized AI agents, using Google Cloud's Agent Development Kit (ADK) and Agent Starter Pack.
+A complete autonomous software development system built with Google's Agent Development Kit (ADK) that can generate production-ready applications for any industry.
 
-## 🚀 Overview
+## Overview
 
-This system demonstrates enterprise-grade autonomous software development with:
+This system orchestrates four specialized AI agents to deliver complete software solutions:
 
-- **Real AI Agents**: Research, Development, QA, and Orchestrator agents using Vertex AI
-- **Banking-Grade Security**: PCI DSS, SOX, GDPR compliance with comprehensive audit logging
-- **Production Infrastructure**: Terraform, Docker, Kubernetes, CI/CD with Google Cloud
-- **Human Oversight**: React dashboard for Product Owner approval workflows
-- **End-to-End Automation**: Idea to deployed MVP in < 30 minutes
+- **Research Agent**: Market analysis and requirements gathering for any industry
+- **Development Agent**: Code generation and architecture design
+- **QA Agent**: Comprehensive testing and compliance validation
+- **Orchestrator Agent**: Workflow coordination and approval management
 
-## 🏗️ Architecture
+## Architecture
 
-### Core Components
+```
+Product Idea → Research → PO Approval → Jira Tickets → Development → QA → Deployment Approval → Production
+```
 
-1. **Research Agent** (`autonomous_dev_team/agents/research/`)
-   - Market analysis using Vertex AI and BigQuery
-   - Jira ticket creation with user stories
-   - Regulatory compliance assessment
+### Agent Structure (Google ADK)
 
-2. **Development Agent** (`autonomous_dev_team/agents/development/`)
-   - Full-stack code generation (FastAPI + React)
-   - GitHub repository creation and management
-   - Architecture design and documentation
+Each agent follows proper ADK patterns:
+```
+agent_name/
+├── __init__.py          # Agent module exports
+├── agent.py             # Main agent definition with tools
+└── .env                 # Environment configuration
+```
 
-3. **QA Agent** (`autonomous_dev_team/agents/qa/`)
-   - Playwright UI testing
-   - Security vulnerability scanning
-   - Performance and compliance testing
+## Prerequisites
 
-4. **Orchestrator Agent** (`autonomous_dev_team/agents/orchestrator/`)
-   - Multi-agent workflow coordination
-   - Human approval gates management
-   - Real-time progress tracking
+1. **Python 3.10+**
+2. **Google Cloud Project** with Vertex AI API enabled
+3. **Google ADK** installed
+4. **Authenticated Google Cloud credentials**
 
-### Technology Stack
+## Setup
 
-- **Backend**: FastAPI, SQLAlchemy, PostgreSQL
-- **Frontend**: React, TypeScript, Material-UI
-- **AI/ML**: Vertex AI, Gemini 2.5 Pro, BigQuery
-- **Infrastructure**: Google Cloud, Terraform, Docker, Kubernetes
-- **Security**: Cryptography, JWT, OAuth2, audit logging
-- **Testing**: Playwright, pytest, security scanning
-- **Monitoring**: Cloud Monitoring, structured logging
+### 1. Install Google ADK
 
-## 🛠️ Quick Start
+```bash
+pip install google-adk
+```
 
-### Prerequisites
+### 2. Clone and Setup
 
-- Python 3.11+
-- Node.js 18+
-- Google Cloud Project with billing enabled
-- Docker and Docker Compose
-
-### Local Development Setup
-
-1. **Clone and install dependencies**:
 ```bash
 git clone <repository-url>
-cd autonomous-dev-team
-pip install -e .
+cd autonomous_dev_team
+python -m venv venv
+source venv/bin/activate  # macOS/Linux
+# or
+venv\Scripts\activate     # Windows
+pip install -r requirements.txt
 ```
 
-2. **Set up environment**:
-```bash
-cp .env.example .env
-# Edit .env with your configuration
-```
+### 3. Configure Environment
 
-3. **Start with Docker Compose**:
-```bash
-cd infrastructure/docker
-docker-compose up -d
-```
-
-4. **Access the application**:
-- Dashboard: http://localhost:8000
-- API Documentation: http://localhost:8000/docs
-- Frontend (dev): http://localhost:3000
-
-### Google Cloud Deployment
-
-1. **Configure Terraform**:
-```bash
-cd infrastructure/terraform
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your GCP settings
-```
-
-2. **Deploy infrastructure**:
-```bash
-terraform init
-terraform plan
-terraform apply
-```
-
-3. **Deploy application**:
-```bash
-# Build and push container
-docker build -t gcr.io/YOUR-PROJECT/autonomous-dev-web .
-docker push gcr.io/YOUR-PROJECT/autonomous-dev-web
-
-# Deploy to Cloud Run
-gcloud run deploy autonomous-dev-web \
-  --image gcr.io/YOUR-PROJECT/autonomous-dev-web \
-  --region us-central1 \
-  --platform managed
-```
-
-## 🎯 Key Features
-
-### Autonomous Development Workflow
-
-1. **Product Owner Input**: Natural language requirements
-2. **Research Phase**: Market analysis, user stories, Jira tickets
-3. **Approval Gate 1**: PO reviews and approves requirements
-4. **Development Phase**: Full application code generation
-5. **QA Phase**: Comprehensive testing and compliance checks
-6. **Approval Gate 2**: PO reviews and approves deployment
-7. **Deployment**: Automated production deployment
-
-### Banking-Grade Security
-
-- **Data Encryption**: AES-256 encryption at rest and in transit
-- **Authentication**: Multi-factor authentication with JWT
-- **Audit Logging**: Comprehensive compliance audit trails
-- **Access Controls**: Role-based permissions and segregation of duties
-- **Compliance**: PCI DSS, SOX, GDPR validation and reporting
-
-### Real-Time Monitoring
-
-- **Agent Status**: Live agent performance metrics
-- **Workflow Progress**: Real-time sprint progress tracking
-- **Quality Metrics**: Test coverage, security scores, compliance ratings
-- **System Health**: Infrastructure monitoring and alerting
-
-## 🏦 Compliance & Security
-
-### Supported Frameworks
-
-- **PCI DSS**: Payment card industry data security
-- **SOX**: Sarbanes-Oxley financial compliance
-- **GDPR**: General Data Protection Regulation
-- **CCPA**: California Consumer Privacy Act
-
-### Security Features
-
-- End-to-end encryption with Fernet
-- Banking-grade password policies (bcrypt with 12 rounds)
-- Secure token generation and validation
-- Data masking for PCI compliance
-- Comprehensive audit logging
-- Real-time security monitoring
-
-## 📊 Performance Targets
-
-- **Setup Time**: < 5 minutes using starter pack
-- **Development Cycle**: < 30 minutes idea to deployed MVP
-- **Test Coverage**: 90%+ automated test coverage
-- **Security Score**: 95%+ security compliance rating
-- **Human Interaction**: < 10 minutes PO decision time
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Key configuration options:
+Copy and configure environment variables for each agent:
 
 ```bash
-# Google Cloud
-GOOGLE_CLOUD_PROJECT=your-project-id
-VERTEX_AI_LOCATION=us-central1
-
-# External Integrations
-JIRA_URL=https://your-org.atlassian.net
-JIRA_API_TOKEN=your-api-token
-GITHUB_TOKEN=your-github-token
-
-# Security
-SECRET_KEY=your-secret-key
-ENCRYPTION_KEY=your-encryption-key
-JWT_SECRET_KEY=your-jwt-key
-
-# Features
-ENABLE_COMPLIANCE_MODE=true
-ENABLE_BANKING_FEATURES=true
-ENABLE_SECURITY_AUDIT=true
+# Configure each agent
+cp research_agent/.env.example research_agent/.env
+cp development_agent/.env.example development_agent/.env
+cp qa_agent/.env.example qa_agent/.env
+cp orchestrator_agent/.env.example orchestrator_agent/.env
 ```
 
-### Agent Configuration
+Edit each `.env` file with your Google Cloud project details:
+```env
+GOOGLE_CLOUD_PROJECT="your-project-id"
+GOOGLE_CLOUD_LOCATION="us-central1"
+GOOGLE_GENAI_USE_VERTEXAI="True"
+```
 
-Configure agents in `autonomous_dev_team/agents/*/agent.py`:
-
-- Model selection (Gemini 2.5 Pro/Flash)
-- Temperature and creativity settings
-- Tool configuration and permissions
-- Compliance framework mappings
-
-## 🧪 Testing
-
-### Run Tests
+### 4. Authenticate with Google Cloud
 
 ```bash
-# Unit tests
-pytest autonomous_dev_team/tests/unit/
-
-# Integration tests
-pytest autonomous_dev_team/tests/integration/
-
-# Security tests
-bandit -r autonomous_dev_team/
-
-# Frontend tests
-cd autonomous_dev_team/web/frontend
-npm test
+gcloud auth application-default login
 ```
 
-### Test Coverage
+## Usage
+
+### Running Individual Agents
+
+Each agent can be run independently using ADK CLI:
 
 ```bash
-pytest --cov=autonomous_dev_team --cov-report=html
-open htmlcov/index.html
+# Research Agent
+cd research_agent
+adk web
+
+# Development Agent  
+cd development_agent
+adk web
+
+# QA Agent
+cd qa_agent
+adk web
+
+# Orchestrator Agent
+cd orchestrator_agent
+adk web
 ```
 
-## 📈 Monitoring & Observability
+### Using the Orchestrator
 
-### Structured Logging
+The orchestrator coordinates the entire workflow:
 
-All components use structured logging with:
-- Request/response correlation IDs
-- Performance metrics
-- Security events
-- Compliance audit trails
+```python
+from orchestrator_agent import root_agent
 
-### Metrics Collection
+# Start a development sprint
+result = root_agent.run("Build a healthcare patient management system")
+```
 
-- Agent execution times and success rates
-- API response times and error rates
-- Database query performance
-- Infrastructure resource utilization
+### Agent Tools
 
-### Alerting
+#### Research Agent Tools
+- `research_market_trends(product_idea)` - Analyze market for any product
+- `generate_requirements_for_approval(research_results)` - Create PO-ready requirements  
+- `create_jira_tickets(approved_requirements)` - Create tickets after approval
 
-Automated alerts for:
-- Security violations
-- Compliance failures
-- Performance degradation
-- Infrastructure issues
+#### Development Agent Tools
+- `generate_application_code(approved_requirements)` - Generate complete application
+- `setup_ci_cd_pipeline(repository_info)` - Configure CI/CD
+- `deploy_application(deployment_config)` - Deploy to cloud
 
-## 🔄 CI/CD Pipeline
+#### QA Agent Tools
+- `generate_test_suite(development_output)` - Create comprehensive tests
+- `execute_quality_assurance(application_url, test_suite)` - Run QA testing
+- `generate_compliance_report(qa_results, industry_requirements)` - Compliance validation
 
-The GitHub Actions pipeline (`/.github/workflows/ci-cd.yml`) includes:
+#### Orchestrator Agent Tools
+- `coordinate_development_sprint(product_requirement)` - Full workflow orchestration
+- `get_workflow_status()` - Current status and metrics
+- `manage_sprint_lifecycle(action, sprint_id)` - Sprint management
 
-1. **Lint & Test**: Code quality, security scanning, unit tests
-2. **Build**: Docker image creation and push to Artifact Registry
-3. **Deploy Staging**: Automated staging deployment with integration tests
-4. **Deploy Production**: Production deployment with smoke tests
-5. **Cleanup**: Automated cleanup of old images and resources
+## Industry Adaptability
 
-## 🤝 Contributing
+The system automatically adapts to different industries:
 
-### Development Workflow
+### Supported Industries
+- **Healthcare**: HIPAA compliance, patient data protection
+- **Financial Services**: PCI DSS, SOX, banking regulations  
+- **E-commerce**: Payment processing, inventory management
+- **Education**: FERPA compliance, learning management
+- **Manufacturing**: Process automation, quality control
+- **Entertainment**: Content delivery, user engagement
+- **Technology**: General software applications
 
-1. Create feature branch from `develop`
-2. Implement changes with tests
-3. Run security and compliance checks
-4. Submit PR with detailed description
-5. Automated testing and review
-6. Merge to `develop` for staging deployment
-7. Merge to `main` for production release
+### Automatic Industry Detection
 
-### Code Standards
+The research agent automatically identifies the industry from the product idea and adapts:
+- Compliance requirements
+- Security standards
+- Architecture patterns
+- Testing strategies
+- Deployment configurations
 
-- **Python**: Black formatting, isort imports, ruff linting, mypy typing
-- **TypeScript**: ESLint, Prettier formatting, strict TypeScript
-- **Security**: Bandit security scanning, dependency vulnerability checks
-- **Testing**: 90%+ test coverage requirement
+## Workflow with Approval Gates
 
-## 📚 Documentation
+### Phase 1: Research and Requirements
+1. Market analysis and competitive research
+2. User story generation
+3. Technical requirements specification
+4. **→ PO Approval Gate**
 
-- **API Documentation**: Available at `/docs` when running
-- **Architecture**: See `agentic_dev_architecture.mermaid`
-- **Workflow**: See `agentic_workflow.mermaid`
-- **Implementation**: See `claude_implementation_prompt.md`
+### Phase 2: Development (only after approval)
+1. Jira ticket creation
+2. Architecture design
+3. Code generation
+4. CI/CD setup
 
-## 🆘 Troubleshooting
+### Phase 3: Quality Assurance
+1. Test suite generation
+2. Comprehensive testing execution
+3. Compliance validation
+4. Quality metrics calculation
+
+### Phase 4: Deployment (with approval)
+1. Deployment preparation
+2. **→ Deployment Approval Gate**
+3. Production deployment
+4. Monitoring setup
+
+## Example Usage
+
+### Healthcare Application
+```python
+result = root_agent.run(
+    "Build a telemedicine platform for remote patient consultations"
+)
+# Automatically detects healthcare industry
+# Implements HIPAA compliance
+# Generates patient management features
+# Creates healthcare-specific tests
+```
+
+### E-commerce Application
+```python
+result = root_agent.run(
+    "Create an online marketplace for handmade crafts"
+)
+# Detects e-commerce industry
+# Implements payment processing
+# Generates product catalog features
+# Creates performance and security tests
+```
+
+## Deployment
+
+### ADK Agent Engine Deployment
+
+Deploy agents to Google's Agent Engine:
+
+```bash
+# Deploy each agent
+cd research_agent && adk deploy
+cd development_agent && adk deploy
+cd qa_agent && adk deploy
+cd orchestrator_agent && adk deploy
+```
+
+### Cloud Run Deployment
+
+Generated applications deploy automatically to Google Cloud Run with:
+- Auto-scaling configuration
+- Health checks
+- Monitoring and logging
+- Security best practices
+
+## Monitoring and Observability
+
+### Workflow Metrics
+- Sprint completion times
+- Quality scores
+- Approval workflows
+- Success rates
+
+### Application Metrics
+- Performance monitoring
+- Error tracking
+- User analytics
+- Security monitoring
+
+## Configuration
+
+### Model Configuration
+Each agent uses Gemini 2.0 Flash Experimental by default. Configure in `agent.py`:
+
+```python
+root_agent = Agent(
+    name="agent_name",
+    model="gemini-2.0-flash-exp",  # or other supported models
+    # ...
+)
+```
+
+### Custom Tools
+Add custom tools to any agent by implementing functions and adding to the `tools` list:
+
+```python
+def custom_tool(input_data: str) -> Dict[str, Any]:
+    """Custom tool implementation."""
+    # Your logic here
+    return {"result": "success"}
+
+root_agent = Agent(
+    # ...
+    tools=[existing_tools, custom_tool],
+)
+```
+
+## Security and Compliance
+
+### Built-in Security Features
+- OAuth 2.0 + JWT authentication
+- Role-based access control (RBAC)
+- Input validation and sanitization
+- SQL injection protection
+- XSS protection
+- Rate limiting
+
+### Industry Compliance
+- **Healthcare**: HIPAA, clinical workflows
+- **Financial**: PCI DSS, SOX, banking regulations
+- **General**: GDPR, accessibility, consumer protection
+
+## Troubleshooting
 
 ### Common Issues
 
-1. **Vertex AI Authentication**:
+1. **Authentication Errors**
    ```bash
    gcloud auth application-default login
-   export GOOGLE_APPLICATION_CREDENTIALS=path/to/credentials.json
    ```
 
-2. **Database Connection**:
-   ```bash
-   # Check Cloud SQL proxy
-   cloud_sql_proxy -instances=INSTANCE_CONNECTION_NAME=tcp:5432
-   ```
+2. **Vertex AI Access**
+   - Ensure Vertex AI API is enabled
+   - Check project permissions
 
-3. **Docker Build Issues**:
-   ```bash
-   # Clear Docker cache
-   docker system prune -a
-   docker-compose down && docker-compose up --build
-   ```
+3. **Agent Deployment**
+   - Verify ADK installation
+   - Check environment configuration
 
-### Support
+### Logs and Debugging
 
-- GitHub Issues: Report bugs and feature requests
-- Security Issues: Email security@autonomous-team.ai
-- Documentation: Check `/docs` endpoint for API reference
+Each agent includes comprehensive logging:
+```python
+print(f"🔍 Research phase starting...")
+print(f"✅ Task completed successfully")
+print(f"❌ Error occurred: {error}")
+```
 
-## 📄 License
+## Contributing
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+1. Follow ADK agent patterns
+2. Implement proper error handling
+3. Add comprehensive documentation
+4. Include industry-specific adaptations
+5. Test with multiple product types
 
-## 🙏 Acknowledgments
+## License
 
-- Google Cloud Agent Development Kit team
-- Anthropic Claude team for AI capabilities
-- Open source community for foundational libraries
-
----
-
-**Built with ❤️ by the Autonomous Development Team**
-
-*Transforming software development through AI agents and human collaboration*
+This project is for demonstration purposes and uses Google ADK for autonomous software development.
