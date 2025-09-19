@@ -1,0 +1,41 @@
+graph TB
+    PO[👤 Product Owner<br/>Human] --> ASP[🎯 Agent Starter Pack<br/>Foundation Layer]
+    
+    subgraph "Agent Starter Pack Foundation"
+        ASP --> PLAYGROUND[🧪 Interactive Playground<br/>Testing & Validation]
+        ASP --> CICD_AUTO[🔄 CI/CD Automation<br/>Cloud Build + GitHub Actions]
+        ASP --> TERRAFORM[🏗️ Terraform Infrastructure<br/>Auto-provisioning]
+        ASP --> OBSERVABILITY[📊 Built-in Observability<br/>Cloud Trace + Monitoring]
+    end
+    
+    PO --> |Requirements| CREW[👥 CrewAI Coding Crew<br/>Multi-Agent Template]
+    
+    subgraph "Specialized Agent Crew"
+        CREW --> PM_AGENT[📋 Product Manager Agent<br/>adk_base template]
+        CREW --> RESEARCH_AGENT[🔍 Research Agent<br/>agentic_rag template]  
+        CREW --> DEV_AGENT[💻 Development Agent<br/>crewai_coding_crew]
+        CREW --> QA_AGENT[🧪 QA Agent<br/>live_api template]
+        CREW --> DEVOPS_AGENT[🚀 DevOps Agent<br/>adk_base template]
+    end
+    
+    PM_AGENT --> |Creates Stories| JIRA[(📋 Jira Integration<br/>via live_api)]
+    JIRA --> |Approval Gate| PO
+    
+    RESEARCH_AGENT --> |Market Research| RAG[🔍 Vertex AI Search<br/>+ Vector Search]
+    RAG --> |Insights| PM_AGENT
+    
+    DEV_AGENT --> |Generated Code| GIT[(🔄 Git Repository<br/>Auto-connected)]
+    GIT --> |Triggers| CICD_AUTO
+    
+    CICD_AUTO --> |Deploys| CLOUD_RUN[☁️ Cloud Run<br/>Auto-scaled deployment]
+    CICD_AUTO --> |Also deploys to| AGENT_ENGINE[🤖 Vertex AI Agent Engine<br/>Production runtime]
+    
+    QA_AGENT --> |Test Results| OBSERVABILITY
+    DEVOPS_AGENT --> |Infrastructure Status| OBSERVABILITY
+    
+    OBSERVABILITY --> |Real-time Updates| PLAYGROUND
+    PLAYGROUND --> |Status Dashboard| PO
+    
+    PO --> |Feedback| CREW
+    TERRAFORM --> |Provisions| CLOUD_RUN
+    TERRAFORM --> |Provisions| AGENT_ENGINE

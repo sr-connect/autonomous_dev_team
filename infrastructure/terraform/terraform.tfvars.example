@@ -1,0 +1,73 @@
+# Example Terraform Variables Configuration
+# Copy this file to terraform.tfvars and update with your values
+
+# Google Cloud Configuration
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+zone       = "us-central1-a"
+environment = "dev"
+
+# Database Configuration
+db_tier     = "db-f1-micro"  # Use db-n1-standard-1 or higher for production
+db_password = "your-secure-database-password"
+
+# Application Configuration
+log_level     = "INFO"
+min_instances = 1
+max_instances = 10
+cpu_limit     = "2"
+memory_limit  = "4Gi"
+
+# External Integrations
+github_repo_owner = "your-github-username-or-org"
+github_repo_name  = "autonomous-dev-team"
+jira_url          = "https://your-org.atlassian.net"
+github_org        = "ai-dev-team"
+
+# Monitoring and Alerting
+notification_email = "admin@your-domain.com"
+enable_monitoring  = true
+enable_backup      = true
+
+# Security Configuration
+enable_ssl         = true
+allowed_ip_ranges  = ["0.0.0.0/0"]  # Restrict this in production
+
+# Feature Flags
+enable_compliance_mode  = true
+enable_banking_features = true
+enable_security_audit   = true
+enable_tracing         = true
+
+# Resource Labels
+labels = {
+  project     = "autonomous-dev-team"
+  environment = "dev"
+  team        = "ai-engineering"
+  managed_by  = "terraform"
+  cost_center = "research-development"
+}
+
+# Network Configuration
+vpc_cidr       = "10.0.0.0/24"
+pods_cidr      = "10.1.0.0/16"
+services_cidr  = "10.2.0.0/16"
+connector_cidr = "10.8.0.0/28"
+
+# Cost Management
+budget_amount = 100  # Monthly budget in USD
+
+budget_threshold_rules = [
+  {
+    threshold_percent = 0.8
+    spend_basis       = "CURRENT_SPEND"
+  },
+  {
+    threshold_percent = 0.9
+    spend_basis       = "CURRENT_SPEND"
+  },
+  {
+    threshold_percent = 1.0
+    spend_basis       = "CURRENT_SPEND"
+  }
+]

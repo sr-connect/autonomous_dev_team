@@ -1,0 +1,6 @@
+# Google ADK - The core framework for agent development
+google-adk
+
+# Core Python dependencies used by agents
+pydantic>=2.5.0
+python-dotenv>=1.0.0

@@ -1,0 +1,63 @@
+sequenceDiagram
+    participant PO as 👤 Product Owner
+    participant ASP as 🎯 Agent Starter Pack
+    participant CREW as 👥 CrewAI Coding Crew
+    participant PM as 📋 PM Agent
+    participant RES as 🔍 Research Agent  
+    participant DEV as 💻 Dev Agent
+    participant QA as 🧪 QA Agent
+    participant DEVOPS as 🚀 DevOps Agent
+    participant PLAYGROUND as 🧪 Playground
+
+    PO->>ASP: Initialize project with starter pack
+    ASP->>ASP: Create agent templates & infrastructure
+    ASP->>PO: Project setup complete
+    
+    PO->>CREW: Product Requirement Input
+    CREW->>PM: Analyze business requirements
+    
+    PM->>RES: Research market & technical feasibility
+    RES->>RES: Use agentic_rag for market analysis
+    RES->>PM: Research findings & user stories
+    
+    PM->>PO: Present Jira tickets for approval
+    alt Approved
+        PO->>PM: Approve requirements
+        PM->>CREW: Requirements approved, start development
+        
+        CREW->>DEV: Generate full-stack application
+        DEV->>DEV: Use crewai_coding_crew template
+        DEV->>ASP: Commit code to Git (auto-connected)
+        
+        ASP->>ASP: Trigger CI/CD automation
+        ASP->>DEVOPS: Deploy infrastructure via Terraform
+        DEVOPS->>ASP: Infrastructure provisioned
+        
+        ASP->>ASP: Deploy to Cloud Run & Agent Engine
+        
+        CREW->>QA: Run comprehensive tests
+        QA->>QA: Use live_api template for testing
+        QA->>ASP: Report test results
+        
+        ASP->>PLAYGROUND: Update status dashboard
+        PLAYGROUND->>PO: Real-time progress updates
+        
+        alt All Tests Pass
+            ASP->>PO: 🎉 MVP Deployed Successfully!
+            ASP->>ASP: Enable monitoring & observability
+        else Tests Fail
+            QA->>DEV: Create bug reports
+            DEV->>ASP: Push fixes
+            Note over ASP: Auto-retry CI/CD pipeline
+        end
+    else Requirements Rejected
+        PO->>PM: Provide feedback
+        PM->>RES: Revise research
+    end
+    
+    loop Continuous Monitoring
+        ASP->>PO: Observability updates
+        PO->>CREW: Feedback & improvements
+        CREW->>ASP: Implement changes
+        ASP->>ASP: Auto-deploy updates
+    end
